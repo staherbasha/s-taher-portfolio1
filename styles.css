@@ -1,0 +1,244 @@
+/* Base Styles */
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #3498db;
+    --text-color: #333;
+    --light-gray: #f5f5f5;
+    --border-color: #e0e0e0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    color: var(--text-color);
+    line-height: 1.6;
+    background-color: #fff;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem;
+    background: white;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Header */
+header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 2rem;
+    margin: -2rem -2rem 2rem -2rem;
+    border-radius: 4px 4px 0 0;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.name-title h1 {
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.name-title h2 {
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: #ecf0f1;
+}
+
+.contact-info {
+    text-align: right;
+}
+
+.contact-info p {
+    margin: 0.4rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+.contact-info i {
+    width: 20px;
+    text-align: center;
+}
+
+/* Sections */
+section {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+section:last-child {
+    border-bottom: none;
+}
+
+h3 {
+    color: var(--primary-color);
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--secondary-color);
+    display: inline-block;
+}
+
+/* Skills */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.skill-category h4 {
+    color: var(--secondary-color);
+    margin-bottom: 0.8rem;
+    font-size: 1.1rem;
+}
+
+.skill-category ul {
+    list-style-type: none;
+}
+
+.skill-category li {
+    margin-bottom: 0.5rem;
+    position: relative;
+    padding-left: 1.2rem;
+}
+
+.skill-category li:before {
+    content: "•";
+    color: var(--secondary-color);
+    position: absolute;
+    left: 0;
+}
+
+/* Education */
+.education-item {
+    margin-bottom: 1.5rem;
+}
+
+.education-item h4 {
+    color: var(--secondary-color);
+    margin-bottom: 0.3rem;
+}
+
+.institution {
+    font-weight: 500;
+    margin-bottom: 0.2rem;
+}
+
+.duration {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* Projects */
+.project h4 {
+    color: var(--secondary-color);
+    margin-bottom: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.project-duration {
+    font-weight: normal;
+    color: var(--text-color);
+    font-size: 0.9rem;
+}
+
+.project ul, .achievements ul, .certifications ul {
+    list-style-position: inside;
+    padding-left: 1rem;
+}
+
+.project li, .achievements li, .certifications li {
+    margin-bottom: 0.5rem;
+    position: relative;
+    padding-left: 1rem;
+}
+
+.project li:before, .achievements li:before, .certifications li:before {
+    content: "•";
+    color: var(--secondary-color);
+    position: absolute;
+    left: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+    }
+    
+    .contact-info {
+        text-align: left;
+        margin-top: 1rem;
+    }
+    
+    .contact-info p {
+        justify-content: flex-start;
+    }
+    
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .project h4 {
+        flex-direction: column;
+        gap: 0.3rem;
+    }
+    
+    .project-duration {
+        margin-top: 0.3rem;
+    }
+}
+
+/* Print Styles */
+@media print {
+    body {
+        font-size: 12px;
+        line-height: 1.4;
+    }
+    
+    .container {
+        padding: 1rem;
+        box-shadow: none;
+    }
+    
+    header {
+        padding: 1rem;
+        margin: -1rem -1rem 1rem -1rem;
+    }
+    
+    section {
+        margin-bottom: 1rem;
+        padding-bottom: 0.8rem;
+    }
+    
+    .name-title h1 {
+        font-size: 1.8rem;
+    }
+    
+    .name-title h2 {
+        font-size: 1.2rem;
+    }
+    
+    .skills-grid {
+        gap: 1rem;
+    }
+    
+    @page {
+        margin: 1cm;
+    }
+}
